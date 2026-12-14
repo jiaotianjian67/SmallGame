@@ -2,7 +2,7 @@ plugins {
     id 'net.fabricmc.fabric-loom' version '1.16.3'
 }
 group = 'io.github.jiaotianjian67'
-version = '0.1.0-alpha.1'
+version = '0.2.0-dev.1'
 base.archivesName = 'SmallGame-Fabric-26.1.2'
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 loom {
@@ -62,3 +62,15 @@ tasks.register('verifyRuntime') {
 }
 check.dependsOn verifyRuntime
 
+
+['core.RoomTest', 'storage.SnapshotStoreTest'].each { suite ->
+    def regression = tasks.register(suite.tokenize('.').last(), JavaExec) {
+        dependsOn testClasses
+        classpath = sourceSets.test.runtimeClasspath
+        mainClass = "io.github.jiaotianjian67.smallgame.${suite}"
+        enableAssertions = true
+    }
+    check.dependsOn regression
+}
+// 两组测试均为独立 main，无 JUnit 引擎。
+test { exclude '**/RoomTest*.class', '**/SnapshotStoreTest*.class' }

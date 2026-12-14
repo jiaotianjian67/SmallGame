@@ -9,6 +9,7 @@ import org.slf4j.LoggerFactory;
 public final class SmallGame implements ModInitializer {
     @Override
     public void onInitialize() {
+        io.github.jiaotianjian67.smallgame.platform.fabric.RoomCommands.register();
         var loader = FabricLoader.getInstance();
         var version = loader.getModContainer("smallgame").orElseThrow()
                 .getMetadata().getVersion().getFriendlyString();
@@ -18,3 +19,4 @@ public final class SmallGame implements ModInitializer {
                 log.info("SmallGame {} server ready, slots={}", version, server.getPlayerList().getMaxPlayers()));
     }
 }
+

@@ -15,3 +15,5 @@ Minecraft Java 26.1.2 · Fabric · jiaotianjian67
 | 开发与验收 | [工程](docs/requirements/ENGINEERING.md) · [架构](docs/architecture/ARCHITECTURE.md) · [测试](docs/testing/ACCEPTANCE.md) · [发布](docs/releases/RELEASE.md) |
 
 117 条任务中包含共同机制及备选设计，最终以去重和实测为准。前期 CSV、长图和绘图脚本留在原工作区，不属于开发包的必要依赖。
+
+开发分支含 [隔离测试房命令](COMMANDS.md) 和 [P02 中间构建记录](releases/0.2.0-dev.1/TEST_REPORT.md)。

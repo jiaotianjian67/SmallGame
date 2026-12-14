@@ -1,0 +1,9 @@
+RoomTest passed
+SnapshotStoreTest passed
+BUILD SUCCESSFUL in 2s
+[13:27:42] [Server thread/INFO] (smallgame) SmallGame 0.2.0-dev.1 server ready, slots=20
+[13:27:45] [Server thread/INFO] (Minecraft) SmallGame rooms=0
+[13:27:45] [Server thread/INFO] (Minecraft) SmallGame rooms=0
+[13:27:45] [Server thread/INFO] (Minecraft) 需要玩家身份及合法房间 ID
+[13:27:45] [Server thread/INFO] (Minecraft) Stopping server
+BUILD SUCCESSFUL in 12s
