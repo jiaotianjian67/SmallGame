@@ -1,0 +1,64 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.16.3'
+}
+group = 'io.github.jiaotianjian67'
+version = '0.1.0-alpha.1'
+base.archivesName = 'SmallGame-Fabric-26.1.2'
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+loom {
+    splitEnvironmentSourceSets()
+    mods {
+        smallgame {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
+}
+dependencies {
+    clientCompileOnly 'com.google.errorprone:error_prone_annotations:2.41.0'
+    minecraft 'com.mojang:minecraft:26.1.2'
+    implementation 'net.fabricmc:fabric-loader:0.20.1'
+    implementation 'net.fabricmc.fabric-api:fabric-api:0.155.5+26.1.2'
+}
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand(version: project.version) }
+}
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs += ['-Xlint:all', '-Werror']
+}
+
+tasks.register('verifyRuntime') {
+    dependsOn jar
+    inputs.file(jar.archiveFile)
+    doLast {
+        def artifact = jar.archiveFile.get().asFile
+        assert artifact.name == "SmallGame-Fabric-26.1.2-${project.version}.jar"
+        new java.util.zip.ZipFile(artifact).withCloseable { zip ->
+            def read = { path -> zip.getInputStream(zip.getEntry(path)).bytes }
+            def json = { path -> new groovy.json.JsonSlurper().parse(read(path)) }
+            def mod = json('fabric.mod.json')
+            assert mod.id == 'smallgame' && mod.version == project.version
+            assert mod.depends.minecraft == '26.1.2' && mod.depends['fabric-api']
+            ['main','client'].each { side ->
+                assert mod.entrypoints[side].size() == 1
+                assert zip.getEntry(mod.entrypoints[side][0].replace('.', '/') + '.class')
+            }
+            def keys = json('assets/smallgame/lang/zh_cn.json').keySet()
+            assert keys.contains('smallgame.client.ready')
+            ['en_us','zh_tw'].each { assert json("assets/smallgame/lang/${it}.json").keySet() == keys }
+            zip.entries().each { entry ->
+                if (entry.name.endsWith('.class') && !entry.name.contains('/client/')) {
+                    def bytes = new String(read(entry.name), 'ISO-8859-1')
+                    assert !bytes.contains('/client/') : entry.name
+                    if (entry.name.contains('/core/')) {
+                        assert !bytes.contains('net/minecraft/') && !bytes.contains('net/fabricmc/')
+                    }
+                }
+            }
+        }
+    }
+}
+check.dependsOn verifyRuntime
+

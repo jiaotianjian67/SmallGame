@@ -1,0 +1,10 @@
+.local/
+.gradle/
+build/
+run*/
+.idea/
+*.log
+*.zip
+*.class
+.env*
+releases/**/*.jar

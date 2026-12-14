@@ -1,0 +1,10 @@
+BUILD SUCCESSFUL in 7s
+BUILD SUCCESSFUL in 1s
+[13:25:16] [main/INFO] (smallgame) SmallGame 0.1.0-alpha.1 initialized (SERVER)
+[13:25:18] [Server thread/INFO] (smallgame) SmallGame 0.1.0-alpha.1 server ready, slots=20
+[13:25:20] [Server thread/INFO] (Minecraft) There are 0 of a max of 20 players online: 
+[13:25:20] [Server thread/INFO] (Minecraft) Stopping server
+BUILD SUCCESSFUL in 11s
+[13:24:54] [Render thread/INFO] (smallgame) SmallGame 0.1.0-alpha.1 initialized (CLIENT)
+[13:24:56] [Render thread/INFO] (smallgame/client) SmallGame [zh_cn] 客户端已启动
+BUILD SUCCESSFUL in 1m 25s
